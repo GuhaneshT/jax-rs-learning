@@ -1,0 +1,23 @@
+# Maven target folder (compiled classes, jars, etc)
+target/
+
+# Eclipse/IDE files
+*.classpath
+*.project
+*.settings/
+
+# VS Code settings
+.vscode/
+
+# Mac / Linux
+.DS_Store
+
+# Log files
+*.log
+
+# IntelliJ IDEA
+*.iml
+.idea/
+
+# Temporary files
+*.tmp
