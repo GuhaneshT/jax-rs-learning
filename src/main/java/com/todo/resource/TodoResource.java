@@ -14,8 +14,8 @@ import java.util.List;
 public class TodoResource {
 
     private static List<Todo> todos = new ArrayList<>();
-    private static int idCounter = 1;
-
+    
+    //basic crud operations
     @GET
     public List<Todo> getTodos() {
         return todos;
@@ -23,28 +23,93 @@ public class TodoResource {
 
     @POST
     public Response addTodo(Todo todo) {
-        todo.setId(idCounter++);
         todos.add(todo);
         return Response.status(Response.Status.CREATED).entity(todo).build();
     }
 
     @PUT
-    @Path("/{id}")
-    public Response updateTodo(@PathParam("id") int id, Todo updatedTodo) {
+    @Path("/update_status/{id}")
+    public Response updateStatus(@PathParam("id") int id, @QueryParam("completed") boolean completed) {
         for (Todo todo : todos) {
-            if (todo.getId() == id) {
-                todo.setTitle(updatedTodo.getTitle());
-                todo.setCompleted(updatedTodo.isCompleted());
+            if (todo.getId() == id) {                
+                todo.setCompleted(completed);
                 return Response.ok(todo).build();
             }
         }
         return Response.status(Response.Status.NOT_FOUND).build();
     }
 
+    @PUT
+    @Path("/update_title/{id}")
+    public Response updateTitle(@PathParam("id") int id,@QueryParam("title") String title){
+        for (Todo todo : todos) {
+            if (todo.getId() == id) {                
+                todo.setTitle(title);
+                return Response.ok(todo).build();
+            }
+        }
+        return Response.status(Response.Status.NOT_FOUND).build();
+    }
+    
+    @PUT
+    @Path("/update_priority/{id}")
+    public Response updatePriority(@PathParam("id") int id,@QueryParam("priority") int priority){
+        for (Todo todo : todos) {
+            if (todo.getId() == id) {                
+                todo.setPriority(priority);
+                return Response.ok(todo).build();
+            }
+        }
+        return Response.status(Response.Status.NOT_FOUND).build();
+    }
+    
     @DELETE
     @Path("/{id}")
     public Response deleteTodo(@PathParam("id") int id) {
         todos.removeIf(todo -> todo.getId() == id);
         return Response.noContent().build();
+    }
+
+    //advanced display operations
+    @GET
+    @Path("/completed")
+    public List<Todo> getCompletedTodos() {
+        List<Todo> completedTodos = new ArrayList<>();
+        for (Todo todo : todos) {
+            if (todo.isCompleted()) {
+                completedTodos.add(todo);
+            }
+        }
+        return completedTodos;
+    }
+
+    @GET
+    @Path("/pending")
+    public List<Todo> getPendingTodos() {   
+        List<Todo> pendingTodos = new ArrayList<>();
+        for (Todo todo : todos) {
+            if (!todo.isCompleted()) {
+                pendingTodos.add(todo);
+            }
+        }
+        return pendingTodos;
+    }
+    @GET
+    @Path("/high_priority")
+    public List<Todo> getHighPriorityTodos() {
+        List<Todo> highPriorityTodos = new ArrayList<>();
+        for (Todo todo : todos) {
+            if (todo.getPriority() >= 7) {
+                highPriorityTodos.add(todo);
+            }
+        }
+        return highPriorityTodos;
+    }
+    
+    @GET
+    @Path("/sort_priority")
+    public List<Todo> getSortedTodos() {
+        todos.sort((todo1, todo2) -> Integer.compare(todo2.getPriority(), todo1.getPriority()));
+        return todos;
     }
 }

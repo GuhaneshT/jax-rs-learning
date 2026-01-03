@@ -4,13 +4,15 @@ public class Todo {
     private int id;
     private String title;
     private boolean completed;
+    private int priority;
 
     public Todo() {}
 
-    public Todo(int id, String title, boolean completed) {
+    public Todo(int id, String title, boolean completed,int priority) {
         this.id = id;
         this.title = title;
         this.completed = completed;
+        this.priority = priority%10;
     }
     public int getId() {
         return id;
@@ -29,6 +31,12 @@ public class Todo {
     }
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+    public int getPriority() {
+        return priority;
+    }
+    public void setPriority(int priority) {
+        this.priority = priority%10;
     }
     
     
